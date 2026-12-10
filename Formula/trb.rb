@@ -1,19 +1,19 @@
 class Trb < Formula
   desc "Native compiler for the TypeRB programming language"
   homepage "https://github.com/type-rb/type-rb"
-  version "0.5.0-alpha.2"
+  version "0.5.0-alpha.3"
   license "MIT"
 
   depends_on arch: :arm64
 
   on_macos do
-    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.2/trb_0.5.0-alpha.2_darwin_arm64.tar.gz"
-    sha256 "567f66aa81d81f95cb5ec4f98f0c1a35ccb6cd3f5590141bc950f380d6bf05bb"
+    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.3/trb_0.5.0-alpha.3_darwin_arm64.tar.gz"
+    sha256 "3872fd6a7199bee396dec84ee438f2a1c731e8c363f6cf2ec12dee63c792992d"
   end
 
   on_linux do
-    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.2/trb_0.5.0-alpha.2_linux_arm64.tar.gz"
-    sha256 "2febdcca2ee91857af6f04ba61b7c6634961fa5e2015c639d5947d1c11dfc3b7"
+    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.3/trb_0.5.0-alpha.3_linux_arm64.tar.gz"
+    sha256 "ee5eb990b72fd237afd3fef18c92956a399362d5fe0f92b7762b463ecb676aef"
   end
 
   def install
@@ -25,7 +25,8 @@ class Trb < Formula
     <<~EOS
       The v0.5 alpha uses the Native compiler. Native builds need the system C toolchain.
       On Linux, install ld.lld from your system package manager.
-      For Go, Ruby, or TypeScript source workflows, install type-rb/tap/trbg.
+      Supported projects can also emit Go, Ruby, or TypeScript source.
+      Install type-rb/tap/trbg alongside trb to use the Go compiler.
     EOS
   end
 
