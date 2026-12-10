@@ -16,6 +16,8 @@ jobs:
         include:
           - runner: macos-15
             native: true
+          - runner: macos-15-intel
+            native: false
           - runner: ubuntu-24.04-arm
             native: true
           - runner: ubuntu-24.04
@@ -55,20 +57,24 @@ jobs:
           brew install type-rb/tap/trb type-rb/tap/trbg
           test "$(trb --version)" = 0.4.11
           test "$(trbg --version)" = 0.4.11
-      - name: Install the public alpha.1 baseline
+      - name: Upgrade through the public alpha releases
         shell: bash
         run: |
           set -euo pipefail
           tap="$(brew --repository type-rb/tap)"
-          baseline=75557b491be0dd37a64ea1dfe5c189e36525771d
-          git show "$baseline:Formula/trbg.rb" > "$tap/Formula/trbg.rb"
-          brew upgrade type-rb/tap/trbg
-          test "$(trbg -v)" = 0.5.0-alpha.1
-          if [[ "$NATIVE_HOST" == true ]]; then
-            git show "$baseline:Formula/trb.rb" > "$tap/Formula/trb.rb"
-            brew upgrade type-rb/tap/trb
-            trb --version | grep -F 'trb 0.5.0-alpha.1 '
-          fi
+          while read -r version baseline; do
+            git show "$baseline:Formula/trbg.rb" > "$tap/Formula/trbg.rb"
+            brew upgrade type-rb/tap/trbg
+            test "$(trbg -v)" = "$version"
+            if [[ "$NATIVE_HOST" == true ]]; then
+              git show "$baseline:Formula/trb.rb" > "$tap/Formula/trb.rb"
+              brew upgrade type-rb/tap/trb
+              trb --version | grep -F "trb $version "
+            fi
+          done <<'BASELINES'
+          0.5.0-alpha.1 75557b491be0dd37a64ea1dfe5c189e36525771d
+          0.5.0-alpha.2 9c3649421a2d53c82afffe6c76716a949753acb5
+          BASELINES
       - name: Upgrade the Go companion
         shell: bash
         run: |
@@ -77,6 +83,7 @@ jobs:
           git show HEAD:Formula/trbg.rb > "$tap/Formula/trbg.rb"
           brew upgrade type-rb/tap/trbg
           brew test type-rb/tap/trbg
+          printf '40 + 2\n:quit\n' | trbg repl | grep -F '42 : Integer'
       - name: Upgrade Native and test a clean install
         if: env.NATIVE_HOST == 'true'
         shell: bash
@@ -88,7 +95,6 @@ jobs:
           brew test type-rb/tap/trb
           test "$(trb -v)" = "$(trb --version)"
           printf '40 + 2\n:quit\n' | trb repl | grep -F '42 : Integer'
-          printf '40 + 2\n:quit\n' | trbg repl | grep -F '42 : Integer'
           brew uninstall --force type-rb/tap/trb
           brew install type-rb/tap/trb
           brew test type-rb/tap/trb type-rb/tap/trbg
