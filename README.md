@@ -20,7 +20,7 @@ brew install type-rb/tap/trbg
 Both commands can be installed together. Native `trb` builds executables and
 emits Go, Ruby and TypeScript for supported projects. Use `trbg` to run
 projects that require the Go implementation. See the
-[Native release notes](https://github.com/type-rb/type-rb/releases/tag/v0.5.0-alpha.3)
+[Native release notes](https://github.com/type-rb/type-rb/releases/tag/v0.5.0-alpha.4)
 and the [Go release archives](https://github.com/type-rb/type-rb-go/releases).
 
 The [v0.4.11 binaries](https://github.com/type-rb/type-rb/releases/tag/v0.4.11)
