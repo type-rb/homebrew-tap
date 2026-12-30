@@ -1,19 +1,19 @@
 class Trb < Formula
   desc "Native compiler for the TypeRB programming language"
   homepage "https://github.com/type-rb/type-rb"
-  version "0.5.0-alpha.6"
+  version "0.5.0-alpha.7"
   license "MIT"
 
   depends_on arch: :arm64
 
   on_macos do
-    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.6/trb_0.5.0-alpha.6_darwin_arm64.tar.gz"
-    sha256 "da43992a272cc1c4c7ed83d02219d016703dca2095f39b6180f01af6ba446a45"
+    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.7/trb_0.5.0-alpha.7_darwin_arm64.tar.gz"
+    sha256 "b226327ff8a48f7146d31275f2eeb6b06930598e1362b158ccdca0a7fdfc3f87"
   end
 
   on_linux do
-    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.6/trb_0.5.0-alpha.6_linux_arm64.tar.gz"
-    sha256 "de10605747df0285d89eeaeedc234170413186a08348ac13e863494179953720"
+    url "https://github.com/type-rb/type-rb/releases/download/v0.5.0-alpha.7/trb_0.5.0-alpha.7_linux_arm64.tar.gz"
+    sha256 "070b38686d379ce23e4fe7dcb60976a0bc42f86b3415855cd63f2429e8ee31a4"
   end
 
   def install

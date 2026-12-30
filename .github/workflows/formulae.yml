@@ -77,6 +77,7 @@ jobs:
           0.5.0-alpha.3 f9a680ce8320ee5035f694c4e97e76f8a72211a3
           0.5.0-alpha.4 c37ac3ef139d01007687c3a786fa5f198ef2de71
           0.5.0-alpha.5 8127a918a736545ba87651fbb0640aab9340c81e
+          0.5.0-alpha.6 df1e3d6d07427a28c18a1b8869b6d53b0d595610
           BASELINES
       - name: Upgrade the Go companion
         shell: bash

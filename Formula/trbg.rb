@@ -1,28 +1,28 @@
 class Trbg < Formula
   desc "Go implementation of TypeRB"
   homepage "https://github.com/type-rb/type-rb-go"
-  version "0.5.0-alpha.6"
+  version "0.5.0-alpha.7"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.6/trbg_0.5.0-alpha.6_darwin_arm64.tar.gz"
-      sha256 "83f8ef2d67b8779e93fdf948b7cb00bfdf6874049629521ccbd4d11c5aecb1b9"
+      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.7/trbg_0.5.0-alpha.7_darwin_arm64.tar.gz"
+      sha256 "007ebb05a24f0694672b210fe937541bcf922152ab5957b5fa0eee53bf5afd60"
     end
     on_intel do
-      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.6/trbg_0.5.0-alpha.6_darwin_amd64.tar.gz"
-      sha256 "4dcbd4c255894aa0839feea43265d7355645367e2c5216e2f52d971f9d50bd85"
+      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.7/trbg_0.5.0-alpha.7_darwin_amd64.tar.gz"
+      sha256 "8187a8a45fad6bd675e908b0c03ca3c18a0e6df7a3da4a153cbe30d96dba60d7"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.6/trbg_0.5.0-alpha.6_linux_arm64.tar.gz"
-      sha256 "0bafe5cc73e9e079a9683f997aa44dd581abeec74a6a642b1afe6ecb05a7c173"
+      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.7/trbg_0.5.0-alpha.7_linux_arm64.tar.gz"
+      sha256 "92a3c0f0508c9127b0ce2bc8103e13b78d6146c2321743bafcaf70886f03c367"
     end
     on_intel do
-      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.6/trbg_0.5.0-alpha.6_linux_amd64.tar.gz"
-      sha256 "0cc73a25f631d1ea3d13b89f6baa62f02caa3aef6a0f8230a7022f783cb13ca7"
+      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.7/trbg_0.5.0-alpha.7_linux_amd64.tar.gz"
+      sha256 "f77055ee10e69449c79fcac6ea6cebbb44fa0adc749f5fe525cb4d6cf2ebf4dc"
     end
   end
 
