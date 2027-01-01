@@ -5,14 +5,9 @@ class Trbg < Formula
   license "MIT"
 
   on_macos do
-    on_arm do
-      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.7/trbg_0.5.0-alpha.7_darwin_arm64.tar.gz"
-      sha256 "007ebb05a24f0694672b210fe937541bcf922152ab5957b5fa0eee53bf5afd60"
-    end
-    on_intel do
-      url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.7/trbg_0.5.0-alpha.7_darwin_amd64.tar.gz"
-      sha256 "8187a8a45fad6bd675e908b0c03ca3c18a0e6df7a3da4a153cbe30d96dba60d7"
-    end
+    depends_on arch: :arm64
+    url "https://github.com/type-rb/type-rb-go/releases/download/v0.5.0-alpha.7/trbg_0.5.0-alpha.7_darwin_arm64.tar.gz"
+    sha256 "007ebb05a24f0694672b210fe937541bcf922152ab5957b5fa0eee53bf5afd60"
   end
 
   on_linux do
