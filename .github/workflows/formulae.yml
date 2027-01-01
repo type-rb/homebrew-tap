@@ -16,8 +16,6 @@ jobs:
         include:
           - runner: macos-15
             native: true
-          - runner: macos-15-intel
-            native: false
           - runner: ubuntu-24.04-arm
             native: true
           - runner: ubuntu-24.04
